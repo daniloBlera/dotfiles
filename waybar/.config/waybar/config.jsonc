@@ -2,22 +2,43 @@
     "spacing": 2,
     "layer": "top",
     "position": "bottom",
-    "modules-left": ["custom/power", "niri/workspaces"],
-    "modules-center": ["niri/window"],
-    "modules-right": ["memory", "cpu", "temperature", "battery", "battery#bat2", "pulseaudio", "backlight", "clock", "tray"],
+    "modules-left": [
+        "custom/power",
+        "niri/workspaces"
+    ],
+    "modules-center": [ "niri/window" ],
+    "modules-right": [
+        "memory",
+        "cpu",
+        "temperature",
+        "battery",
+        "battery#bat2",
+        "pulseaudio",
+        "backlight",
+        "clock",
+        "tray"
+    ],
     "disable-scroll": true,
 
     // configuring the modules
     "battery": {
-        "format": "Bat: {capacity}%"
+        "format": "Bat0: {capacity}%",
+        "bat": "BAT0",
+        "tooltip": true,
+        "tooltip-format": "Internal: {timeTo} {time}"
     },
-    "batttery#bat2": {
-        "bat": "Bat2"
+
+    "battery#bat2": {
+        "format": "Bat1: {capacity}%",
+        "bat": "BAT1",
+        "tooltip": true,
+        "tooltip-format": "Removable: {timeTo} {time}"
     },
 
     "pulseaudio": {
         "format": "Vol: {volume}%",
-        "format-muted": "Vol: {volume}%"
+        "format-muted": "Vol: {volume}%",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
 
     "clock": {
@@ -25,12 +46,13 @@
         "tooltip-format": "{:%A, %d %B %Y, (UTC %Z)}"
     },
 
-    "cpu": {
-        "format": "CPU: {usage}%"
-    },
+    "temperature": { "tooltip": false },
+
+    "cpu": { "format": "CPU: {usage}%" },
 
     "memory": {
-        "format": "Mem: {}%"
+        "format": "Mem: {percentage}%",
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB used\n{swapUsed:0.1f} / {swapTotal:0.1f} GiB of swap used ({swapPercentage}%)"
     },
 
     "backlight": {
@@ -38,13 +60,19 @@
         "tooltip": false
     },
 
+    "niri/workspaces": {
+        "on-click-right": "niri msg action 'toggle-overview'"
+    },
+
     "niri/window": {
-        "tooltip": false
+        "format": "{app_id}",
+        "on-click": "niri msg action 'toggle-overview'"
     },
 
     "custom/power": {
-        "format": " ⏻ ",
-        "tooltip": false,
+        "format": " &#xf17c; ",     // fontawesome linux glyph
+        "tooltip": true,
+        "tooltip-format": "User session",
         "menu": "on-click",
         "menu-file": "$HOME/.config/waybar/power_menu.xml",
         "menu-actions": {

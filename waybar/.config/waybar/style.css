@@ -43,10 +43,6 @@ tooltip label {
     color: gray;
 }
 
-#workspaces button:hover {
-    box-shadow: inset 0 -3px white;
-}
-
 #workspaces button.focused,
 #workspaces button.active {
     background-color: transparent;
@@ -60,9 +56,10 @@ tooltip label {
 
 #mode {
     background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
+    box-shadow: inset 0 -3px white;
 }
 
+#custom-power,
 #clock,
 #battery,
 #battery.charging,
@@ -84,6 +81,10 @@ tooltip label {
 #mpd {
     padding: 5px 5px;
     color: white;
+}
+
+#pulseaudio {
+    box-shadow: inset 0 -3px cyan;
 }
 
 #window,
@@ -116,15 +117,15 @@ tooltip label {
 
 @keyframes blink {
     to {
-        background-color: #ffffff;
-        color: #000000;
+        background-color: white;
+        color: black;
     }
 }
 
 /* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
     background-color: #f53c3c;
-    color: #ffffff;
+    color: white;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);
@@ -138,35 +139,42 @@ tooltip label {
 
 #power-profiles-daemon.performance {
     background-color: #f53c3c;
-    color: #ffffff;
+    color: white;
 }
 
 #power-profiles-daemon.balanced {
     background-color: #2980b9;
-    color: #ffffff;
+    color: white;
 }
 
 #power-profiles-daemon.power-saver {
     background-color: #2ecc71;
-    color: #000000;
+    color: black;
 }
 
 label:focus {
-    background-color: #000000;
+    background-color: black;
 }
 
+#pulseaudio.muted {
+    color: gray;
+    box-shadow: inset 0 -3px transparent;
+}
+
+#workspaces button:hover,
+#window:hover,
+#custom-power:hover,
 #clock:hover,
 #battery:hover,
 #cpu:hover,
 #memory:hover,
-#pulseaudio.muted,
 #pulseaudio:hover {
-    box-shadow: inset 0 -3px white;
+    box-shadow: inset 0 -3px grey;
 }
 
 #wireplumber {
     background-color: #fff0f5;
-    color: #000000;
+    color: black;
 }
 
 #wireplumber.muted {
@@ -248,7 +256,7 @@ label:focus {
 
 #keyboard-state {
     background: #97e1ad;
-    color: #000000;
+    color: black;
     padding: 0 0px;
     margin: 0 5px;
     min-width: 16px;
@@ -290,3 +298,4 @@ label:focus {
 #privacy-item.audio-out {
     background-color: #0069d4;
 }
+
