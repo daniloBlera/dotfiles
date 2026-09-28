@@ -1,4 +1,5 @@
 -- Configuration file for swayimg
+-- tested with version 5.6
 
 -- colourscheme
 color1 = 0xffdadada
@@ -8,56 +9,59 @@ color4 = 0xbb000000
 color5 = 0xffD3F527
 
 -- General config
-swayimg.set_mode("gallery")
-swayimg.enable_antialiasing(true)
-swayimg.enable_decoration(false)
-swayimg.enable_overlay(false)
-swayimg.enable_exif_orientation(true)
-swayimg.set_dnd_button("MouseRight")
+swayimg.mode = "gallery"
+swayimg.antialiasing = true
+swayimg.decoration = false
+swayimg.overlay = false
+swayimg.exif_orientation = true
+swayimg.dnd_button = "MouseRight"
 
--- Image list configuration
-swayimg.imagelist.set_order("numeric")
-swayimg.imagelist.enable_reverse(false)
-swayimg.imagelist.enable_recursive(false)
-swayimg.imagelist.enable_adjacent(false)
+-- Image list n
+swayimg.imagelist.order = "numeric"
+swayimg.imagelist.reverse = false
+swayimg.imagelist.recursive = false
+swayimg.imagelist.adjacent = false
 
 -- Text overlay configuration
-swayimg.text.set_font("monospace")
-swayimg.text.set_size(15)
-swayimg.text.set_padding(10)
-swayimg.text.set_foreground(color1)
-swayimg.text.set_background(color4)
-swayimg.text.set_shadow(color4)
-swayimg.text.set_timeout(3)
-swayimg.text.set_status_timeout(3)
-swayimg.text.hide()
+swayimg.text.font = "monospace"
+swayimg.text.size = 15
+swayimg.text.padding = 10
+swayimg.text.color = color1
+swayimg.text.background = color4
+swayimg.text.shadow = color4
+swayimg.text.timeout = 3
+swayimg.text.status_timeout = 3
+swayimg.text.visible = false
 
 -- Image viewer mode
-swayimg.viewer.set_default_scale("optimal")
-swayimg.viewer.set_default_position("center")
-swayimg.viewer.set_drag_button("MouseLeft")
+swayimg.viewer.default_scale = "optimal"
+swayimg.viewer.default_position = "center"
+swayimg.viewer.drag_button = "MouseLeft"
 swayimg.viewer.set_window_background(color2)
 swayimg.viewer.set_image_chessboard(25, color1, color3)
-swayimg.viewer.enable_centering(true)
-swayimg.viewer.enable_loop(false)
-swayimg.viewer.limit_preload(1)
-swayimg.viewer.set_mark_color(color5)
-swayimg.viewer.set_text("topleft", {
-  "File: {name}",
-  "Format: {format}",
-  "File size: {sizehr}",
-  "File time: {time}",
-  "EXIF date: {meta.Exif.Photo.DateTimeOriginal}",
-  "EXIF camera: {meta.Exif.Image.Model}"
-})
-swayimg.viewer.set_text("topright", {
-  "Image: {list.index} of {list.total}",
-  "Frame: {frame.index} of {frame.total}",
-  "Size: {frame.width}x{frame.height}"
-})
-swayimg.viewer.set_text("bottomleft", {
-  "Scale: {scale}"
-})
+swayimg.viewer.autocenter = true
+swayimg.viewer.loop = false
+swayimg.viewer.preload = 1
+swayimg.viewer.set_mark_color = color5
+swayimg.viewer.text = {
+  topleft = {
+    "File: {name}",
+    "Format: {format}",
+    "File size: {sizehr}",
+    "File time: {time}",
+    "EXIF date: {meta.Exif.Photo.DateTimeOriginal}",
+    "EXIF camera: {meta.Exif.Image.Model}"
+  },
+  topright = {
+    "Image: {list.index} of {list.total}",
+    "Frame: {frame.index} of {frame.total}",
+    "Size: {frame.width}x{frame.height}"
+  },
+  bottomleft = {
+    "Scale: {scale}"
+  },
+}
+
 
 -- helper function to move the window vieport in viewer mode
 function move_viewport (direction)
@@ -126,36 +130,36 @@ end)
 
 -- exit to gallery mode
 swayimg.viewer.on_key("Escape", function()
-  swayimg.set_mode("gallery")
+  swayimg.mode = "gallery"
 end)
 
 swayimg.viewer.on_key("q", function()
-  swayimg.set_mode("gallery")
+  swayimg.mode = "gallery"
 end)
 
 -- select previous, next, first, and last images
 swayimg.viewer.on_key("p", function()
-  swayimg.viewer.switch_image("prev")
+  swayimg.viewer.open("prev")
 end)
 
 swayimg.viewer.on_key("n", function()
-  swayimg.viewer.switch_image("next")
+  swayimg.viewer.open("next")
 end)
 
 swayimg.viewer.on_key("Home", function()
-  swayimg.viewer.switch_image("first")
+  swayimg.viewer.open("first")
 end)
 
 swayimg.viewer.on_key("End", function()
-  swayimg.viewer.switch_image("last")
+  swayimg.viewer.open("last")
 end)
 
 swayimg.viewer.on_key("Comma", function()
-  swayimg.viewer.switch_image("first")
+  swayimg.viewer.open("first")
 end)
 
 swayimg.viewer.on_key("Period", function()
-  swayimg.viewer.switch_image("last")
+  swayimg.viewer.open("last")
 end)
 
 -- set image scale (fit by height, width, and reset)
@@ -194,44 +198,44 @@ swayimg.viewer.on_key("m", function()
 end)
 
 -- Slide show mode, same config as for viewer mode with the following defaults:
-swayimg.slideshow.set_timeout(5)
-swayimg.slideshow.set_default_scale("fit")
+swayimg.slideshow.timeout = 5
+swayimg.slideshow.default_scale = "fit"
 swayimg.slideshow.set_window_background("auto")
-swayimg.slideshow.set_text("topleft", { "{name}" })
+swayimg.slideshow.text = {
+  topleft = { "{name}" }
+}
 
 -- exit to viewer mode
 swayimg.slideshow.on_key("Escape", function()
-  swayimg.set_mode("viewer")
+  swayimg.mode = "viewer"
 end)
 
 swayimg.slideshow.on_key("q", function()
-  swayimg.set_mode("viewer")
+  swayimg.mode = "viewer"
 end)
 
 -- Gallery mode
-swayimg.gallery.set_aspect("fit")
-swayimg.gallery.set_thumb_size(200)
-swayimg.gallery.set_padding_size(5)
-swayimg.gallery.set_border_size(5)
-swayimg.gallery.set_border_color(color1)
-swayimg.gallery.set_selected_scale(1.15)
-swayimg.gallery.set_selected_color(color3)
-swayimg.gallery.set_unselected_color(color2)
-swayimg.gallery.set_window_color(color2)
-swayimg.gallery.set_mark_color(color5)
-swayimg.gallery.limit_cache(100)
-swayimg.gallery.enable_preload(false)
-swayimg.gallery.enable_pstore(false)
-swayimg.gallery.set_text("topleft", {
-  "File: {name}"
-})
-swayimg.gallery.set_text("topright", {
-  "{list.index} of {list.total}"
-})
+swayimg.gallery.aspect = "fit"
+swayimg.gallery.thumb_size = 200
+swayimg.gallery.padding_size = 5
+swayimg.gallery.border_size = 5
+swayimg.gallery.border_color = color1
+swayimg.gallery.selected_scale = 1.15
+swayimg.gallery.selected_color = color3
+swayimg.gallery.unselected_color = color2
+swayimg.gallery.window_color = color2
+swayimg.gallery.mark_color = color5
+swayimg.gallery.cache = 100
+swayimg.gallery.preload = false
+swayimg.gallery.pstore = false
+swayimg.gallery.text = {
+  topleft = { "File: {name}" },
+  topright = { "{list.index} of {list.total}" },
+}
 
 -- bind Enter key to open image in viewer
 swayimg.gallery.on_key("Return", function()
-  swayimg.set_mode("viewer")
+  swayimg.mode = "viewer"
 end)
 
 -- quit swayimg
@@ -245,35 +249,43 @@ end)
 
 -- image selection
 swayimg.gallery.on_key("j", function()
-  swayimg.gallery.switch_image("left")
+  swayimg.gallery.select("left")
 end)
 
 swayimg.gallery.on_key("k", function()
-  swayimg.gallery.switch_image("down")
+  swayimg.gallery.select("down")
 end)
 
 swayimg.gallery.on_key("l", function()
-  swayimg.gallery.switch_image("up")
+  swayimg.gallery.select("up")
 end)
 
 swayimg.gallery.on_key(";", function()
-  swayimg.gallery.switch_image("right")
+  swayimg.gallery.select("right")
 end)
 
 swayimg.gallery.on_key("p", function()
-  swayimg.gallery.switch_image("left")
+  swayimg.gallery.select("left")
 end)
 
 swayimg.gallery.on_key("n", function()
-  swayimg.gallery.switch_image("right")
+  swayimg.gallery.select("right")
 end)
 
 swayimg.gallery.on_key("comma", function()
-  swayimg.gallery.switch_image("first")
+  swayimg.gallery.select("first")
 end)
 
 swayimg.gallery.on_key("period", function()
-  swayimg.gallery.switch_image("last")
+  swayimg.gallery.select("last")
+end)
+
+swayimg.gallery.on_key("g", function()
+  swayimg.gallery.select("first")
+end)
+
+swayimg.gallery.on_key("Shift-g", function()
+  swayimg.gallery.select("last")
 end)
 
 -- mark currently selected image
@@ -287,16 +299,10 @@ end)
 
 -- force set scale mode on window resize (useful for tiling compositors)
 swayimg.on_window_resize(function()
-  if swayimg.get_mode() == "viewer" then
+  if swayimg.mode == "viewer" then
     swayimg.viewer.set_fix_scale("optimal")
   end
 end)
-
--- set a custom window title in gallery mode
--- swayimg.gallery.on_image_change(function()
---   local image = swayimg.gallery.get_image()
---   swayimg.set_title("Gallery: " .. image.path)
--- end)
 
 -- print paths to all marked files by pressing Ctrl-p in gallery mode
 swayimg.gallery.on_key("Ctrl-p", function()
