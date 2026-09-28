@@ -1,10 +1,15 @@
 # zsh configuration file
 
-# configuring how the prompt should look
+# how the prompt should look
 PROMPT='%# '
 
 # show the level of shell nesting from nnn
 [ -n "$NNNLVL" ] && PROMPT="N$NNNLVL:$PROMPT"
+
+# Add prompt indicator for zmx
+if [[ -n $ZMX_SESSION ]]; then
+    export PS1="[$ZMX_SESSION] ${PS1}"
+fi
 
 # The following lines were added by compinstall
 
@@ -69,16 +74,11 @@ fi
 
 # Extra stuff
 HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh_history"
-HISTSIZE=1000
-SAVEHIST=1000
+HISTSIZE=5000
+SAVEHIST=5000
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt autocd
-
-# Add prompt indicator for zmx
-if [[ -n $ZMX_SESSION ]]; then
-    export PS1="[$ZMX_SESSION] ${PS1}"
-fi
 
 # flow control -- when *enabled*, output to the terminal can be stopped and resumed with
 # =C-s= and =C-q=, respectively. Prefixing the `ixon` input setting of stty with a minus
