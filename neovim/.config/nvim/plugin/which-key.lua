@@ -5,4 +5,4 @@ local function showKeys()
   require('which-key').show({ global = false })
 end
 
-vim.keymap.set('n', '<leader>?', showKeys, { desc = "Buffer local keymaps (which-key)"})
+vim.keymap.set('n', '<leader>?', showKeys, { desc = "Show buffer local keymaps"})
