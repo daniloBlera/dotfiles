@@ -38,21 +38,23 @@ map [normal] <BackSpace> scroll full-up
 
 map [normal] <A-n> scroll full-down
 map [normal] <A-p> scroll full-up
+map [normal] n scroll full-down
+map [normal] p scroll full-up
 
 map [normal] <A-\>> goto bottom
 map [normal] <A-\<> goto top
 
 map [index] n navigate_index down
 map [index] p navigate_index up
+
 map [index] f navigate_index expand
 map [index] b navigate_index collapse
+map [index] e navigate_index expand
+map [index] c navigate_index collapse
 
 # remap fit to height and width
-# unmap [normal] s
-# unmap [normal] a
 map [normal] w adjust_window width
 map [normal] h adjust_window best-fit
-
 
 # theme
 include fibonacci-ruler

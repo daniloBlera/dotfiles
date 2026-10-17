@@ -5,6 +5,7 @@
 font=Ubuntu Nerd Font 10
 background-color=#282828ff
 text-color=#ccccccff
-border-size=3
+border-radius=5
+border-size=2
 border-color=#ccccccff
 default-timeout=5000

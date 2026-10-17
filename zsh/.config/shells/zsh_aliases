@@ -1,4 +1,4 @@
 # Put here your zsh exclusive aliases
 
 # reload zsh's config
-alias ,reloadcfg="source ~/.zshrc; echo '* sourced zshrc'"
+alias ,reload="source ~/.zshrc; echo '* sourced zshrc'"
