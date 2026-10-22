@@ -149,7 +149,7 @@
 (use-package indent-bars
   :ensure t
   :config (setq indent-bars-prefer-character t)
-  :hook ((python-ts-mode lua-ts-mode json-ts-mode yaml-ts-mode) . indent-bars-mode))
+  :hook ((python-ts-mode lua-ts-mode json-ts-mode yaml-ts-mode haskell-mode) . indent-bars-mode))
 
 ;; better, just-in-time spell-checker
 (use-package jinx
@@ -252,7 +252,7 @@
 
 ;; list recently opened files
 (use-package recentf
-  :bind (("C-x C-r" . recentf-open-files))
+  :bind (("C-x r" . recentf-open-files))
   :config (recentf-mode t))
 
 ;; list all lines matching pattern
