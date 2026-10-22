@@ -6,11 +6,11 @@ import = [
 
 # overriding the theme
 [colors.primary]
-background = '#282828'
 foreground = '#cccccc'
+background = '#282828'
 
 [font]
-size = 11.0
+size = 10.0
 
 [font.bold]
 family = "0xProto Nerd Font Mono"
