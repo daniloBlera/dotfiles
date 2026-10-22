@@ -9,26 +9,42 @@
 #
 # Please see https://i3wm.org/docs/userguide.html for a complete reference!
 
+# use super as the modifier
 set $mod Mod4
 
 # Font for window titles
-# font pango:DejaVu Sans Mono 8
 font pango:Ubuntu Nerd Font 8
 
 # status bar
 exec --no-startup-id pidof -x polybar >/dev/null || polybar i3
 
+# clipboard manager
+exec_always --no-startup-id clipcatd
+
 # volume controls
-bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+
-bindsym Shift+XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.25+
-bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-
-bindsym Shift+XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.25-
+set $change-volume wpctl set-volume @DEFAULT_AUDIO_SINK@
+bindsym XF86AudioRaiseVolume exec --no-startup-id       $change-volume 0.05+
+bindsym Shift+XF86AudioRaiseVolume exec --no-startup-id $change-volume 0.25+
+bindsym XF86AudioLowerVolume exec --no-startup-id       $change-volume 0.05-
+bindsym Shift+XF86AudioLowerVolume exec --no-startup-id $change-volume 0.25-
+
 bindsym XF86AudioMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 bindsym XF86AudioMicMute exec --no-startup-id wpctl set-mute @DEFAULT_SOURCE@ toggle
 
 # screen backlight controls
-bindsym XF86MonBrightnessUp exec brightnessctl --class=backlight set +5%
-bindsym XF86MonBrightnessDown exec brightnessctl --class=backlight set 5%-
+set $change-brightness brightnessctl --class=backlight set
+bindsym XF86MonBrightnessUp exec            $change-brightness +5%
+bindsym XF86MonBrightnessDown exec          $change-brightness 5%-
+
+# capture screenshot
+set $screenshot-path "/home/$USER/Pictures/screenshots/$(date +%F-%H-%M-%S).png"
+bindsym Print exec --no-startup-id          maim $screenshot-path
+bindsym Shift+Print exec --no-startup-id    maim --select $screenshot-path
+
+# clipboard management
+bindsym $mod+Shift+c exec clipcat-menu insert
+bindsym $mod+Shift+Control+c exec clipcat-menu remove
+bindsym $mod+Shift+Control+Mod1+c exec clipcatctl clear
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -37,13 +53,14 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start programs
-bindsym $mod+Return exec st
-bindsym $mod+Shift+Return exec alacritty
+bindsym $mod+Return exec --no-startup-id st
+bindsym $mod+Shift+Return exec --no-startup-id alacritty
+bindsym $mod+Control+Return exec --no-startup-id 9term rc
 bindsym $mod+b exec librewolf
 bindsym $mod+Shift+b exec qutebrowser
 bindsym $mod+Control+b exec thorium-browser
 bindsym $mod+z exec zeal
-bindsym $mod+e exec st -e emacs -nw
+bindsym $mod+e exec --no-startup-id st -e emacs -nw
 
 # move windows to scratchpad and toggle their visibility
 bindsym $mod+Shift+i move scratchpad
@@ -141,9 +158,10 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 
 # reload the configuration file
-bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
-bindsym $mod+Shift+r restart
+bindsym $mod+Shift+Control+r restart
+
 # exit i3 (logs you out of your X session)
 bindsym Mod1+Control+Delete exec "i3-nagbar -t warning -m 'Exit i3 and the X session?' -B 'Yes' 'i3-msg exit'"
 
