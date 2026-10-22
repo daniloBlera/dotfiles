@@ -38,7 +38,7 @@ input {
         dwt             // disable when typing
         dwtp            // disable when trackpointing
         drag-lock       // quickly lifting the finger won't release when dragging
-        natural-scroll  // scroll direction like in a touchscreen
+        natural-scroll  // scroll like a touchscreen
     }
 
     trackpoint {
@@ -206,7 +206,7 @@ prefer-no-csd
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Pictures/screenshots/screenshot-%Y-%m-%d_%H-%M-%S.png"
+screenshot-path "~/Pictures/screenshots/%Y-%m-%d_%H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -257,38 +257,31 @@ binds {
 
     // Display important hotkeys, i.e., keys bound with the `hotkey-overlay-title` attribute
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
-    Mod+Shift+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+Return hotkey-overlay-title="Open a terminal: foot" { spawn "foot"; }
+    Mod+Shift+Return hotkey-overlay-title="Open a terminal: alacritty" { spawn "alacritty"; }
+    Mod+Ctrl+Return hotkey-overlay-title="Open a terminal: 9term" { spawn "9term" "rc"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel" "--placeholder" "run this" "-w" "30"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Mod+B hotkey-overlay-title="Open Librewolf" { spawn "librewolf"; }
     Mod+Shift+B hotkey-overlay-title="Open Qutebrowser" { spawn "qutebrowser"; }
     Mod+Ctrl+B hotkey-overlay-title="Open Thorium" { spawn "thorium-browser"; }
-    Mod+I hotkey-overlay-title="Open IRC Client" { spawn ",irc"; }
     Mod+Z hotkey-overlay-title="Open Zeal Documentation" { spawn "zeal"; }
     Mod+E hotkey-overlay-title="Open Emacs" { spawn "emacs"; }
 
     // manage clipboard history
-    Mod+Shift+C { spawn ",wl-clip"; }
-    Mod+Shift+Control+C { spawn ",wl-clip" "--remove"; }
-    Mod+Shift+Control+Alt+C { spawn ",wl-clip" "--clear"; }
+    Mod+Shift+C hotkey-overlay-title="Select clipboard entry" { spawn ",wl-clip"; }
+    Mod+Shift+Control+C hotkey-overlay-title="Remove clipboard entry" { spawn ",wl-clip" "--remove"; }
+    Mod+Shift+Control+Alt+C hotkey-overlay-title="Clear all clipboard entries" { spawn ",wl-clip" "--clear"; }
 
-    // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
-    // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
+    // volume controls
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
+    Shift+XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.25+"; }
+    Shift+XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.25-"; }
+    XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
-    // Example volume keys mappings for PipeWire & WirePlumber.
-    // The allow-when-locked=true property makes them work even when the session is locked.
-    // Using spawn-sh allows to pass multiple arguments together with the command.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
-    Shift+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.25+"; }
-    Shift+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.25-"; }
-    XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
-
-    // Example brightness key mappings for brightnessctl.
-    // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
-    // but you need to manually put each argument in separate "" quotes.
+    // screen backlight controls
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
 
@@ -374,39 +367,39 @@ binds {
     //
     // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
     // will all refer to the 3rd workspace.
-    Mod+1 { focus-workspace 1; }
-    Mod+2 { focus-workspace 2; }
-    Mod+3 { focus-workspace 3; }
-    Mod+4 { focus-workspace 4; }
-    Mod+5 { focus-workspace 5; }
-    Mod+6 { focus-workspace 6; }
-    Mod+7 { focus-workspace 7; }
-    Mod+8 { focus-workspace 8; }
-    Mod+9 { focus-workspace 9; }
-    Mod+Ctrl+1 { move-column-to-workspace 1; }
-    Mod+Ctrl+2 { move-column-to-workspace 2; }
-    Mod+Ctrl+3 { move-column-to-workspace 3; }
-    Mod+Ctrl+4 { move-column-to-workspace 4; }
-    Mod+Ctrl+5 { move-column-to-workspace 5; }
-    Mod+Ctrl+6 { move-column-to-workspace 6; }
-    Mod+Ctrl+7 { move-column-to-workspace 7; }
-    Mod+Ctrl+8 { move-column-to-workspace 8; }
-    Mod+Ctrl+9 { move-column-to-workspace 9; }
+    Mod+1       { focus-workspace 1; }
+    Mod+2       { focus-workspace 2; }
+    Mod+3       { focus-workspace 3; }
+    Mod+4       { focus-workspace 4; }
+    Mod+5       { focus-workspace 5; }
+    Mod+6       { focus-workspace 6; }
+    Mod+7       { focus-workspace 7; }
+    Mod+8       { focus-workspace 8; }
+    Mod+9       { focus-workspace 9; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
 
     // The following binds move the focused window in and out of a column.
     // If the window is alone, they will consume it into the nearby column to the side.
     // If the window is already in a column, they will expel it out.
     //
     // Consume one window to the right to the bottom of the focused column.
-    Mod+Comma hotkey-overlay-title="Consume next window into column" { consume-window-into-column; }
+    Mod+Comma hotkey-overlay-title="Pull next window into column" { consume-window-into-column; }
     // Expel the bottom window from the focused column to the right.
     Mod+Period hotkey-overlay-title="Expel last window from column" { expel-window-from-column; }
 
     // Change column width and window height
-    Mod+R { switch-preset-column-width; }
-    Mod+Shift+R { switch-preset-window-height; }
-    Mod+Ctrl+R { reset-window-height; }
-    Mod+F { maximize-column; }
+    Mod+R       { switch-preset-column-width; }
+    Mod+Alt+R   { switch-preset-window-height; }
+    Mod+Ctrl+R  { reset-window-height; }
+    Mod+F       { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
 
     // Expand column to fill empty visible space
@@ -441,9 +434,9 @@ binds {
     Mod+W hotkey-overlay-title="Toggle column tabbed display" { toggle-column-tabbed-display; }
 
     // Capturing screenshots
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    Print hotkey-overlay-title="Open screenshot selection tool" { screenshot; }
+    Ctrl+Print hotkey-overlay-title="Capture the currently focused workspace" { screenshot-screen; }
+    Alt+Print hotkey-overlay-title="Capture the currently focused window" { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
