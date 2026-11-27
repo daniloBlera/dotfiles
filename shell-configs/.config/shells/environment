@@ -28,6 +28,11 @@ export PYENV_ROOT="$HOME/source/pyenv"
 # where to save python's REPL history
 export PYTHON_HISTORY="$XDG_STATE_HOME/python_history"
 
+# configuration for Black
+# https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html#environment-variable-options
+export BLACK_CACHE_DIR="/tmp/black"
+export BLACK_NUM_WORKERS=8
+
 # where to resolve import statements
 # check https://go.dev/wiki/SettingGOPATH or `go help gopath`
 # p.s.: by default it's set to ~/go but let's not clutter our HOME
@@ -84,3 +89,6 @@ prepend_to_path "$GOPATH/bin"
 # Handling incompatibilities between DWM and java GUI programs
 #   https://wiki.archlinux.org/title/Java#Gray_window,_applications_not_resizing_with_WM,_menus_immediately_closing
 export _JAVA_AWT_WM_NONREPARENTING=1
+
+# disable nvim's TUI queries -- check `:help ttyfast`
+export NVIM_NOTTYFAST=1
