@@ -252,7 +252,7 @@
 
 ;; list recently opened files
 (use-package recentf
-  :bind (("C-x r" . recentf-open-files))
+  :bind (("C-x r L" . recentf-open-files))
   :config (recentf-mode t))
 
 ;; list all lines matching pattern
