@@ -1,7 +1,7 @@
 ;;; Configuration file for the `vis` editor
 ;; tested with vis v0.9
 ;;
-;; (after installing fennel) to generate the lua config, run
+;; (after installing fennel) to generate the lua config, run:
 ;;
 ;;      fennel --compile visrc.fnl > visrc.lua
 
@@ -74,7 +74,9 @@
   (vmap "l" "<vis-motion-screenline-up>")
   (vmap ";" "<vis-motion-char-next>")
   (set-filetype-config window {:haskell ["set tabwidth 2"]
-                               :go ["set expandtab off"]})
-  )
+                               :fennel ["set tabwidth 2"]
+                               :lua ["set tabwidth 2"]
+                               :go ["set expandtab off"]
+                               :makefile ["set expandtab off"]}))
 
 (vis.events.subscribe vis.events.WIN_OPEN window-setup)
