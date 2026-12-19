@@ -22,9 +22,10 @@
   (vis:command (. config window.syntax)))
 
 (fn set-filetype-config [window config]
-  (let [window-commands (. config window.syntax)]
-    (each [_ cmd (ipairs window-commands)]
-      (vis:command cmd))))
+  (let [commands (. config window.syntax)]
+    (when (not= commands nil)
+      (each [_ cmd (ipairs commands)]
+        (vis:command cmd)))))
 
 ;;; Global settings
 (fn global-setup []
@@ -73,6 +74,7 @@
   (vmap "l" "<vis-motion-screenline-up>")
   (vmap ";" "<vis-motion-char-next>")
   (set-filetype-config window {:haskell ["set tabwidth 2"]
-                               :go ["set expandtab off"]}))
+                               :go ["set expandtab off"]})
+  )
 
 (vis.events.subscribe vis.events.WIN_OPEN window-setup)
