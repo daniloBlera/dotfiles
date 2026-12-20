@@ -10,22 +10,29 @@
 
 ;;; Helpers
 (fn nmap [key cmd]
+  "Shorthand for normal mode maps."
   (vis:map vis.modes.NORMAL key cmd))
 
 (fn vmap [key cmd]
+  "Shorthand for visual mode maps."
   (vis:map vis.modes.VISUAL key cmd))
 
 (fn imap [key cmd]
+  "Shorthand for insert mode maps."
   (vis:map vis.modes.INSERT key cmd))
 
-(fn set-filetype-command [window config]
-  (vis:command (. config window.syntax)))
-
 (fn set-filetype-config [window config]
+  "Set filetype-specific settings."
   (let [commands (. config window.syntax)]
     (when (not= commands nil)
       (each [_ cmd (ipairs commands)]
         (vis:command cmd)))))
+
+(fn set-filetype-syntax [window config]
+  "Set the filetype syntax for specific file names."
+  (let [syntax (. config window.file.name)]
+    (when (not= syntax nil)
+      (vis:command (string.format "set syntax %s" syntax)))))
 
 ;;; Global settings
 (fn global-setup []
@@ -77,6 +84,9 @@
                                :fennel ["set tabwidth 2"]
                                :lua ["set tabwidth 2"]
                                :go ["set expandtab off"]
-                               :makefile ["set expandtab off"]}))
+                               :makefile ["set expandtab off"]})
+  (set-filetype-syntax window {"python_history" "python"
+                               "bash_history" "bash"
+                               "zsh_history" "bash"}))
 
 (vis.events.subscribe vis.events.WIN_OPEN window-setup)
