@@ -81,20 +81,28 @@
 (swayimg.viewer.on_key "Up" (fn [] (move_viewport "up")))
 (swayimg.viewer.on_key "Right" (fn [] (move_viewport "right")))
 
-;; vim keys shifted (jkl;)
+;; shifted vim keys (jkl;)
 (swayimg.viewer.on_key "j" (fn [] (move_viewport "left")))
 (swayimg.viewer.on_key "k" (fn [] (move_viewport "down")))
 (swayimg.viewer.on_key "l" (fn [] (move_viewport "up")))
 (swayimg.viewer.on_key ";" (fn [] (move_viewport "right")))
 
-;; zoom relative to the cursor
-;; TODO
+;; zoom image relative to the cursor
+(fn zoom-image [kmods horizontal vertical]
+  "Handle the scroll wheel on the image viewer."
+  (if (not= vertical 0)
+    (let [mouse (swayimg.get_mouse_pos)
+          scale swayimg.viewer.scale
+          new-scale (- scale (* vertical (/ scale 10)))]
+       (swayimg.viewer.set_abs_scale new-scale mouse.x mouse.y))))
+
+(swayimg.viewer.on_scroll zoom-image)
 
 ;; exit to gallery mode
 (swayimg.viewer.on_key "Escape" (fn [] (set swayimg.mode "gallery")))
 (swayimg.viewer.on_key "q" (fn [] (set swayimg.mode "gallery")))
 
-;; select previous, next, first, and last images
+;; navigate to the previous, next, first, and last images
 (swayimg.viewer.on_key "p" (fn [] (swayimg.viewer.open "prev")))
 (swayimg.viewer.on_key "n" (fn [] (swayimg.viewer.open "next")))
 (swayimg.viewer.on_key "Home" (fn [] (swayimg.viewer.open "first")))
@@ -151,7 +159,7 @@
 (swayimg.gallery.on_key "Escape" (fn [] (swayimg.exit)))
 (swayimg.gallery.on_key "q" (fn [] (swayimg.exit)))
 
-;; image selection
+;; navigation
 (swayimg.gallery.on_key "j" (fn [] (swayimg.gallery.select "left")))
 (swayimg.gallery.on_key "k" (fn [] (swayimg.gallery.select "down")))
 (swayimg.gallery.on_key "l" (fn [] (swayimg.gallery.select "up")))
