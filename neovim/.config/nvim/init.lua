@@ -99,78 +99,96 @@ end
 -- use `<space>` as leader
 vim.g.mapleader = ' '
 
+-- Helpers
+-- key mapping
+local function map(mode, key, command, description)
+  vim.keymap.set(mode, key, command, { desc = description })
+end
+
+local function nmap(key, command, description)
+  map('n', key, command, description)
+end
+
+local function imap(key, command, description)
+  map('i', key, command, description)
+end
+
+local function vmap(key, command, description)
+  map('v', key, command, description)
+end
+
 -- disable moving to the next char when pressing `space`
-vim.keymap.set('n', '<space>', '<nop>')
+nmap('<space>', '<nop>')
 
 -- unbinding function keys
-vim.keymap.set('n', '<F1>', '<nop>')
-vim.keymap.set('i', '<F1>', '<nop>')
-vim.keymap.set('i', '<F2>', '<nop>')
-vim.keymap.set('i', '<F3>', '<nop>')
-vim.keymap.set('i', '<F4>', '<nop>')
-vim.keymap.set('i', '<F5>', '<nop>')
-vim.keymap.set('i', '<F6>', '<nop>')
-vim.keymap.set('i', '<F7>', '<nop>')
-vim.keymap.set('i', '<F8>', '<nop>')
-vim.keymap.set('i', '<F9>', '<nop>')
-vim.keymap.set('i', '<F10>', '<nop>')
-vim.keymap.set('i', '<F11>', '<nop>')
-vim.keymap.set('i', '<F12>', '<nop>')
+nmap('<F1>', '<nop>')
+imap('<F1>', '<nop>')
+imap('<F2>', '<nop>')
+imap('<F3>', '<nop>')
+imap('<F4>', '<nop>')
+imap('<F5>', '<nop>')
+imap('<F6>', '<nop>')
+imap('<F7>', '<nop>')
+imap('<F8>', '<nop>')
+imap('<F9>', '<nop>')
+imap('<F10>', '<nop>')
+imap('<F11>', '<nop>')
+imap('<F12>', '<nop>')
 
 -- stop the cursor moving back one character when exiting insert mode
--- vim.keymap.set('i', '<esc>', '<C-O>:stopinsert<cr>')
+-- imap('<esc>', '<C-O>:stopinsert<cr>')
 
-vim.keymap.set('n', '<esc>', '<cmd>nohlsearch<cr>', { desc = 'Clear search highlight' })
-vim.keymap.set('n', '<leader>l', 'vg_', { desc = 'Select from cursor to the end of the line' }) 
-vim.keymap.set('n', '<leader>L', '^vg_', { desc = 'Select whole visible line' })
-vim.keymap.set('n', 'yY', '^vg_y', { desc = 'Copy visible line' })
+nmap('<esc>', '<cmd>nohlsearch<cr>', 'Clear search highlight')
+nmap('<leader>l', 'vg_', 'Select from cursor to the end of the line') 
+nmap('<leader>L', '^vg_', 'Select whole visible line')
+nmap('yY', '^vg_y', 'Copy visible line')
 
 -- tab commands
-vim.keymap.set('n', '<leader>tn', '<cmd>tabnext<cr>', { desc = 'Next tab' })
-vim.keymap.set('n', '<leader>tp', '<cmd>tabprevious<cr>', { desc = 'Previous tab' })
-vim.keymap.set('n', '<leader>tc', '<cmd>tabnew<cr>', { desc = 'Create new tab' })
-vim.keymap.set('n', '<leader>td', '<cmd>tabclose<cr>', { desc = 'Close current tab' })
+nmap('<leader>tn', '<cmd>tabnext<cr>', 'Next tab' )
+nmap('<leader>tp', '<cmd>tabprevious<cr>', 'Previous tab' )
+nmap('<leader>tc', '<cmd>tabnew<cr>', 'Create new tab' )
+nmap('<leader>td', '<cmd>tabclose<cr>', 'Close current tab' )
 
 -- buffer commands
-vim.keymap.set('n', '<leader>bn', '<cmd>bnext<cr>', { desc = 'Open next buffer' })
-vim.keymap.set('n', '<leader>bp', '<cmd>bprev<cr>', { desc = 'Open previous buffer' })
-vim.keymap.set('n', '<leader>bi', '<cmd>buffers<cr>:buffer<space>', { desc = 'Select buffer' })
-vim.keymap.set('n', '<leader>bd', '<cmd>bdelete<cr>', { desc = 'Close current buffer' })
-vim.keymap.set('n', '<leader>bD', '<cmd>bdelete!<cr>', { desc = 'Close current buffer (force)' })
-vim.keymap.set('n', '<leader>bs', '<cmd>w<cr>', { desc = 'Save buffer contents' })
-vim.keymap.set('n', '<leader>bx', '<cmd>x<cr>', { desc = 'Save buffer contents and close it' })
+nmap('<leader>bn', '<cmd>bnext<cr>', 'Open next buffer' )
+nmap('<leader>bp', '<cmd>bprev<cr>', 'Open previous buffer' )
+nmap('<leader>bi', '<cmd>buffers<cr>:buffer<space>', 'Select buffer' )
+nmap('<leader>bd', '<cmd>bdelete<cr>', 'Close current buffer' )
+nmap('<leader>bD', '<cmd>bdelete!<cr>', 'Close current buffer (force)' )
+nmap('<leader>bs', '<cmd>w<cr>', 'Save buffer contents' )
+nmap('<leader>bx', '<cmd>x<cr>', 'Save buffer contents and close it' )
 
 -- window/split commands
-vim.keymap.set('n', '<c-left>', '<cmd>wincmd h<cr>')
-vim.keymap.set('n', '<c-down>', '<cmd>wincmd j<cr>')
-vim.keymap.set('n', '<c-up>', '<cmd>wincmd k<cr>')
-vim.keymap.set('n', '<c-right>', '<cmd>wincmd l<cr>')
-vim.keymap.set('n', '<leader>w<left>', '<cmd>wincmd h<cr>', { desc = 'Move to left split' })
-vim.keymap.set('n', '<leader>w<down>', '<cmd>wincmd j<cr>', { desc = 'Move to split below' })
-vim.keymap.set('n', '<leader>w<up>', '<cmd>wincmd k<cr>', { desc = 'Move to split above' })
-vim.keymap.set('n', '<leader>w<right>', '<cmd>wincmd l<cr>', { desc = 'Move to right split' })
-vim.keymap.set('n', '<leader>w/', ':vsplit<space>', { desc = 'New split to the right' })
-vim.keymap.set('n', '<leader>w-', ':split<space>', { desc = 'New split below' })
-vim.keymap.set('n', '<leader>wd', '<cmd>close<cr>', { desc = 'Close window' })
-vim.keymap.set('n', '<leader>wD', '<cmd>close!<cr>', { desc = 'Close window (force)' })
-vim.keymap.set('n', '<leader>wq', '<cmd>qa<cr>', { desc = 'Quit' })
-vim.keymap.set('n', '<leader>wQ', '<cmd>qa!<cr>', { desc = 'Quit (force)' })
+nmap('<c-left>', '<cmd>wincmd h<cr>')
+nmap('<c-down>', '<cmd>wincmd j<cr>')
+nmap('<c-up>', '<cmd>wincmd k<cr>')
+nmap('<c-right>', '<cmd>wincmd l<cr>')
+nmap('<leader>w<left>', '<cmd>wincmd h<cr>', 'Move to left split' )
+nmap('<leader>w<down>', '<cmd>wincmd j<cr>', 'Move to split below' )
+nmap('<leader>w<up>', '<cmd>wincmd k<cr>', 'Move to split above' )
+nmap('<leader>w<right>', '<cmd>wincmd l<cr>', 'Move to right split' )
+nmap('<leader>w/', ':vsplit<space>', 'New split to the right' )
+nmap('<leader>w-', ':split<space>', 'New split below' )
+nmap('<leader>wd', '<cmd>close<cr>', 'Close window' )
+nmap('<leader>wD', '<cmd>close!<cr>', 'Close window (force)' )
+nmap('<leader>wq', '<cmd>qa<cr>', 'Quit' )
+nmap('<leader>wQ', '<cmd>qa!<cr>', 'Quit (force)' )
 
 -- center the screen on the cursor after a jump
-vim.keymap.set('n', 'G', 'Gzz')
-vim.keymap.set('n', 'n', 'nzz')
-vim.keymap.set('n', 'N', 'Nzz')
+nmap('G', 'Gzz')
+nmap('n', 'nzz')
+nmap('N', 'Nzz')
 
 -- cursor moves through soft-wrapped lines
-vim.keymap.set('n', 'j', 'gj')
-vim.keymap.set('n', 'k', 'gk')
-vim.keymap.set('n', '<down>', 'g<down>')
-vim.keymap.set('n', '<up>', 'g<up>')
+nmap('j', 'gj')
+nmap('k', 'gk')
+nmap('<down>', 'g<down>')
+nmap('<up>', 'g<up>')
 
 -- toggle visuals
-vim.keymap.set('n', '<leader>vl', '<cmd>set list!<cr>', { desc = 'Toggle list mode' })
-vim.keymap.set('n', '<leader>vw', '<cmd>set wrap!<cr>', { desc = 'Toggle soft line wrap' })
-vim.keymap.set('n', '<leader>vh', '<cmd>set cursorline!<cr>', { desc = 'Toggle cursor line highlight' })
+nmap('<leader>vl', '<cmd>set list!<cr>', 'Toggle list mode' )
+nmap('<leader>vw', '<cmd>set wrap!<cr>', 'Toggle soft line wrap' )
+nmap('<leader>vh', '<cmd>set cursorline!<cr>', 'Toggle cursor line highlight' )
 
 -- FILETYPE AND LANGUAGE SETTINGS
 -- configure tab width in spaces
@@ -183,7 +201,40 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
--- this should prevent the ~2sec delay when opening a python source file
+-- setting syntax for specific files
+local bufmodes = { 'BufEnter', 'BufRead', 'BufNewFile' }
+
+-- fennel
+vim.api.nvim_create_autocmd(bufmodes, {
+  pattern = { '*.fnl' },
+  callback = function()
+    vim.cmd('set syntax=lisp')
+  end
+})
+
+-- history files
+vim.api.nvim_create_autocmd(bufmodes, {
+  pattern = { '.python_history', 'python_history' },
+  callback = function()
+    vim.cmd('set syntax=python')
+  end
+})
+
+vim.api.nvim_create_autocmd(bufmodes, {
+  pattern = { '.bash_history', 'bash_history' },
+  callback = function()
+    vim.cmd('set syntax=bash')
+  end
+})
+
+vim.api.nvim_create_autocmd(bufmodes, {
+  pattern = { '.sly-mrepl-history' },
+  callback = function()
+    vim.cmd('set syntax=lisp')
+  end
+})
+
+-- prevent the ~2sec delay when opening a python file
 if vim.fn.executable('python3') > 0 then
-  vim.g.python3_host_prog = vim.fn.system('which python')
+  vim.g.python3_host_prog = vim.fn.system('type python')
 end

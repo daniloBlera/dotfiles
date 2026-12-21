@@ -1,7 +1,7 @@
 -- readline motions
 vim.pack.add({ 'https://github.com/hiberabyss/readline.nvim' })
 
-local rl = require 'readline'
+local rl = require('readline')
 vim.keymap.set({ 'n', 'i' }, '<M-f>', rl.forward_word)
 vim.keymap.set({ 'n', 'i' }, '<M-b>', rl.backward_word)
 vim.keymap.set({ 'n', 'i' }, '<C-a>', rl.beginning_of_line)
